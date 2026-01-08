@@ -1,0 +1,11 @@
+
+# **Summary of the Project**
+
+1. **Objective:** Classify wine quality into **Bad, Normal, Good** based on chemical features.  
+2. **Data:** `winequality-red.csv`, numeric features + quality score.  
+3. **EDA:** Visualized wine quality distribution with barplot.  
+4. **Feature Engineering:** Created categorical `taste` variable.  
+5. **Train/Test Split:** 60% training, 40% testing.  
+6. **Model:** Random Forest (`taste ~ . - quality`)  
+7. **Evaluation:** Confusion matrix and accuracy (~71.4%).  
+8. **Next Steps:** Feature selection, tuning Random Forest parameters, handling imbalance, advanced visualization.

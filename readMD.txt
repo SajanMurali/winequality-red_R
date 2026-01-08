@@ -1,0 +1,53 @@
+# Wine Quality Classification Using Random Forest in R
+
+## Project Overview
+This project uses the **winequality-red.csv** dataset to classify wines into three taste categories: **Bad**, **Normal**, and **Good** based on their physicochemical properties. The analysis is done in **R** using **Random Forest**.
+
+---
+
+## Dataset
+- **File**: `winequality-red.csv`
+- **Source**: Raw Data folder in the project
+- **Columns**: Includes properties like fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, alcohol, and quality (numeric score).
+
+---
+
+## Steps Performed
+
+1. **Load the dataset**  
+   ```r
+   wine <- read.csv("D:/git_projects/data_analysis_R/Data/Raw_Data/winequality-red.csv", sep=";")
+2.Exploratory Data Analysis (EDA)
+
+head(wine)
+barplot(table(wine$quality))
+ 
+3.Feature Engineering
+
+wine$taste <- ifelse(wine$quality < 6,"Bad","Good")
+wine$taste[wine$quality == 6] <- "normal"
+wine$taste <- as.factor(wine$taste)
+table(wine$taste)
+
+4.Split data into training and testing sets
+
+set.seed(123)
+samp <- sample(nrow(wine), 0.6 * nrow(wine))
+train <- wine[samp,]
+test <- wine[-samp,]
+
+5.Random Forest Model
+
+install.packages("randomForest")
+library(randomForest)
+
+model <- randomForest(taste ~ . - quality, data = train)
+
+6.Prediction and Evaluation
+
+pred <- predict(model, newdata = test)
+table(pred, test$taste)
+
+# Accuracy
+accuracy <- sum(diag(table(pred, test$taste))) / nrow(test)
+accuracy
